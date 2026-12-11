@@ -1,0 +1,183 @@
+{
+  "$id" : "https://github.com/rao-craft/FigureAgent/blob/main/Schema/figure.input.schema.json",
+  "$schema" : "https://json-schema.org/draft/2020-12/schema",
+  "description" : "Every field a call to figure may give; `directory` is Craft's, never the model's.",
+  "properties" : {
+    "action" : {
+      "description" : "draw (write a figure), read (give back the description a drawn figure carries) or check (measure a post's figures again); left out, draw in a build and check while a plan is made",
+      "enum" : [
+        "draw",
+        "read",
+        "check"
+      ],
+      "type" : "string"
+    },
+    "alt" : {
+      "description" : "one sentence saying what the figure shows, for a reader who cannot see it",
+      "type" : "string"
+    },
+    "arrows" : {
+      "description" : "the joins: `from` and `to` are box ids, `label` a word or two beside it, `kind` is arrow, dashed, line (no head) or same (an ≈ between neighbours). Left out in flow, each box points to the next. In lanes an arrow is a moment: `at` (0 to 100) and `label`",
+      "items" : {
+        "properties" : {
+          "at" : {
+            "type" : "integer"
+          },
+          "from" : {
+            "type" : "string"
+          },
+          "kind" : {
+            "enum" : [
+              "arrow",
+              "dashed",
+              "line",
+              "same"
+            ],
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "to" : {
+            "type" : "string"
+          }
+        },
+        "required" : [
+
+        ],
+        "type" : "object"
+      },
+      "type" : "array"
+    },
+    "boxes" : {
+      "description" : "the figure's parts, in reading order. Each has `label` (one to three words) and may have `id` (a short word arrows name it by), `note` (one short line), `code` (one short line of code), `tone` (plain, accent for the part the figure is about, result for what comes out, alert for what goes wrong, quiet for optional). flow: `row` (boxes that share a row sit side by side; left out, each box is under the one before). compare: `group` (the heading of its column). code: `lines` (the panel's code, each under about 30 characters in a float). lanes: `bars`, each with `label`, `start` and `end` from 0 to 100 and a `tone`",
+      "items" : {
+        "properties" : {
+          "bars" : {
+            "items" : {
+              "properties" : {
+                "end" : {
+                  "type" : "integer"
+                },
+                "label" : {
+                  "type" : "string"
+                },
+                "start" : {
+                  "type" : "integer"
+                },
+                "tone" : {
+                  "enum" : [
+                    "plain",
+                    "accent",
+                    "result",
+                    "alert",
+                    "quiet"
+                  ],
+                  "type" : "string"
+                }
+              },
+              "required" : [
+                "label",
+                "start",
+                "end"
+              ],
+              "type" : "object"
+            },
+            "type" : "array"
+          },
+          "code" : {
+            "type" : "string"
+          },
+          "group" : {
+            "type" : "string"
+          },
+          "id" : {
+            "type" : "string"
+          },
+          "label" : {
+            "type" : "string"
+          },
+          "lines" : {
+            "items" : {
+              "type" : "string"
+            },
+            "type" : "array"
+          },
+          "note" : {
+            "type" : "string"
+          },
+          "row" : {
+            "type" : "integer"
+          },
+          "tone" : {
+            "enum" : [
+              "plain",
+              "accent",
+              "result",
+              "alert",
+              "quiet"
+            ],
+            "type" : "string"
+          }
+        },
+        "required" : [
+
+        ],
+        "type" : "object"
+      },
+      "type" : "array"
+    },
+    "desc" : {
+      "description" : "a longer description kept inside the file; the alt when left out",
+      "type" : "string"
+    },
+    "footer" : {
+      "description" : "one or two short lines at the foot, the point of the figure in the author's words",
+      "type" : "string"
+    },
+    "layout" : {
+      "description" : "flow (boxes in rows joined by arrows), compare (columns side by side, one per group), code (panels of code lines) or lanes (a timeline of bars)",
+      "enum" : [
+        "flow",
+        "compare",
+        "code",
+        "lanes"
+      ],
+      "type" : "string"
+    },
+    "name" : {
+      "description" : "the figure's file name in kebab case, without a number, like path-of-a-send; the next free two-digit number is put before it",
+      "type" : "string"
+    },
+    "replace" : {
+      "description" : "true draws over the figure of the same name and keeps its number; without it a name that is taken is refused",
+      "type" : "boolean"
+    },
+    "slug" : {
+      "description" : "the post's slug: the figure goes into public/blog-assets/<slug>/",
+      "type" : "string"
+    },
+    "subtitle" : {
+      "description" : "one short grey line under the title",
+      "type" : "string"
+    },
+    "title" : {
+      "description" : "the line at the figure's head, a few words",
+      "type" : "string"
+    },
+    "width" : {
+      "description" : "float (320, beside the text; the default), medium (440, in the column) or wide (640, across it)",
+      "enum" : [
+        "float",
+        "medium",
+        "wide"
+      ],
+      "type" : "string"
+    }
+  },
+  "required" : [
+
+  ],
+  "title" : "What figure takes (craft-agent/1)",
+  "type" : "object"
+}
