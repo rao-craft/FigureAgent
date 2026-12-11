@@ -1,0 +1,27 @@
+{
+  "name": "Figure",
+  "tagline": "A diagram for your post from a short description: every word measured, every box and arrow placed, one SVG written. No model, no internet.",
+  "category": "graphics",
+  "keywords": [
+    "svg",
+    "diagram",
+    "figure",
+    "flowchart",
+    "blog",
+    "markdown",
+    "illustration",
+    "writing"
+  ],
+  "platforms": [
+    "macOS 14"
+  ],
+  "license": "MIT",
+  "illustrations": [
+    {
+      "path": "Assets/illustrations/what-you-get.png",
+      "alt": "A short description of a flow, a title and five labelled boxes with no coordinates, beside the figure drawn from it: a paper card titled From Draft to Page, its boxes joined by arrows, in one SVG.",
+      "caption": "You say what is in the figure. It measures every word and places every box and arrow.",
+      "section": "What you get"
+    }
+  ]
+}

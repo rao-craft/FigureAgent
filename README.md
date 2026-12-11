@@ -106,8 +106,8 @@ at `float`: shorten it to about 22 characters, give the box a row of its own or 
 
 ## Get it
 
-From a copy of this folder, run `craft agents add <the folder>`, or
-`craft agents add https://github.com/rao-craft/FigureAgent.git`. Then say `$figure` in a request.
+In Craft, open the Agent Store and Get `figure`. Or, from a copy of this folder, run `craft agents add <the folder>`,
+or `craft agents add https://github.com/rao-craft/FigureAgent.git`. Then say `$figure` in a request.
 
 To use the command without Craft: `swift build -c release`, then `.build/release/figure`.
 
